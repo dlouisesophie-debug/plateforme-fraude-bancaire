@@ -20,8 +20,8 @@ describe("presetDate", () => {
 
 describe("scoringInfo", () => {
   test("lit le seuil de décision renvoyé par l'API", () => {
-    const info = scoringInfo({ fraud_probability: 0.36, is_fraud_predicted: true, decision_threshold: 0.0652 });
-    expect(info).toMatchObject({ probability: 0.36, isFraud: true, threshold: 0.0652 });
+    const info = scoringInfo({ fraud_probability: 0.36, is_fraud_predicted: true, decision_threshold: 0.0774 });
+    expect(info).toMatchObject({ probability: 0.36, isFraud: true, threshold: 0.0774 });
   });
 
   test("transaction non scorée", () => {
