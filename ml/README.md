@@ -118,7 +118,7 @@ validation et test intacts. Le point initial (rappel ≥ 85 %, seuil 0,5133) est
 | Test, seuil 0,9307 | Valeur | IC 95 % |
 |---|---|---|
 | Rappel | 47,1 % | 44,7 – 49,6 % |
-| Précision | 12,5 % | 11,7 – 13,3 % |
+| Précision | 12,4 % | 11,7 – 13,3 % |
 | F1 | 0,197 | |
 | AUC-ROC (Transfert + Retrait) | 0,882 | |
 | AUC-ROC (toutes opérations) | 0,949 | |
@@ -161,7 +161,7 @@ Ces opérations gonflent donc artificiellement la part de transactions « bien c
 | | Toutes opérations | Transfert + Retrait seuls |
 |---|---|---|
 | Rappel | 47,1 % | 47,1 % (identique) |
-| Précision | 12,5 % | 12,5 % (identique) |
+| Précision | 12,4 % | 12,4 % (identique) |
 | Légitimes signalées à tort | 0,43 % | **0,99 %** |
 | AUC-ROC | 0,949 | **0,882** |
 
