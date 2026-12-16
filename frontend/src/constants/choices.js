@@ -88,11 +88,15 @@ export const CATEGORY_CHOICES = [
   { value: "voyage", label: "Voyage" },
 ];
 
+// Les 14 régions du Sénégal, écrites comme dans les données du modèle carte
+// (regions_connues) : une région mal orthographiée serait inconnue du modèle.
 export const REGION_CHOICES = [
   "Dakar",
   "Diourbel",
   "Fatick",
+  "Kaffrine",
   "Kaolack",
+  "Kédougou",
   "Kolda",
   "Louga",
   "Matam",
