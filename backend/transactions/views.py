@@ -27,7 +27,8 @@ class TransactionViewSet(viewsets.ModelViewSet):
     montant), recherche, tri et export CSV.
 
     Permissions (CDC §4) :
-    - lecture et export : tout utilisateur authentifié ;
+    - lecture : tout utilisateur authentifié ;
+    - export CSV : Agent Financier ou Administrateur ;
     - création : Agent Financier ou Administrateur ;
     - modification : Analyste ou Administrateur, statut uniquement ;
     - suppression : aucune. Le CDC (5.2) ne la prévoit pas, et elle effacerait aussi
@@ -54,7 +55,7 @@ class TransactionViewSet(viewsets.ModelViewSet):
         return TransactionSerializer
 
     def get_permissions(self):
-        if self.action == "create":
+        if self.action in ("create", "export_csv"):
             return [IsAdminOrAgent()]
         if self.action in ("update", "partial_update"):
             return [IsAdminOrAnalyst()]
