@@ -7,7 +7,7 @@ Tout ce qui est décrit ici a été exécuté et testé (voir « Tests automatiq
 
 Quand une transaction est créée via l'API (`POST /api/transactions/`), elle est scorée
 automatiquement par le modèle actif. Une `Prediction` est enregistrée ; si le score dépasse
-le seuil du modèle (0,0652), une `Alert` est créée et la transaction passe en `under_review`.
+le seuil du modèle (0,0774), une `Alert` est créée et la transaction passe en `under_review`.
 
 ## Fichiers modifiés ou ajoutés
 
@@ -35,8 +35,8 @@ le scoring, mais elle est ignorée et fausse le score** (un avertissement est é
 - `category` : `achats`, `achats_en_ligne`, `auto_transport`, `courses`, `courses_en_ligne`,
   `divers`, `divers_en_ligne`, `divertissement`, `enfants_animaux`, `maison`, `restauration`,
   `sante_sport`, `soins_personnels`, `voyage`
-- `customer_region` : `Dakar`, `Diourbel`, `Fatick`, `Kaolack`, `Kolda`, `Louga`, `Matam`,
-  `Saint-Louis`, `Sédhiou`, `Tambacounda`, `Thiès`, `Ziguinchor`
+- `customer_region` : `Dakar`, `Diourbel`, `Fatick`, `Kaffrine`, `Kaolack`, `Kédougou`, `Kolda`, `Louga`,
+  `Matam`, `Saint-Louis`, `Sédhiou`, `Tambacounda`, `Thiès`, `Ziguinchor` (14 régions)
 - `customer_gender` : `F` ou `M`
 - `merchant`, `customer_city`, `customer_profession` : texte libre, les valeurs connues du
   modèle donnent un meilleur score, les autres sont traitées comme « rares ».
@@ -50,7 +50,7 @@ Chaque modèle répond fraude / non fraude avec son propre seuil, choisi sur la 
 
 | Famille | Fichier | Utilisé pour | Variables | Seuil |
 |---|---|---|---|---|
-| `carte` | `fraudguard_pipeline.joblib` | carte, paiement en ligne, virement, et mobile money sans type d'opération | voir ci-dessus | 0,0652 |
+| `carte` | `fraudguard_pipeline.joblib` | carte, paiement en ligne, virement, et mobile money sans type d'opération | voir ci-dessus | 0,0774 |
 | `mobile_money` | `fraudguard_mobile_money_pipeline.joblib` | canal `mobile_money` **avec** un `operation_type` | type d'opération, montant, heure locale | 0,9307 |
 
 - `operation_type` : `cash_in` (Dépôt), `cash_out` (Retrait), `transfer` (Transfert), `payment`
@@ -144,7 +144,7 @@ Une prédiction saisie à la main dans l'admin Django n'est **pas** scorée : el
 ## Points d'attention
 
 - Le pipeline est mis en cache en mémoire ; changer de modèle actif le recharge automatiquement.
-- Le seuil utilisé est `seuil_decision` du pipeline (≈ 0,0652, optimisé pour ~85 % de rappel),
+- Le seuil utilisé est `seuil_decision` du pipeline (≈ 0,0774, optimisé pour ~85 % de rappel),
   pas `FRAUD_ALERT_THRESHOLD`, qui ne sert que de valeur de secours.
 - La gravité de l'alerte (`low`, `medium`, `high`, `critical`) vient de `services._gravite()` ;
   à ajuster selon vos règles métier.
