@@ -10,6 +10,10 @@ export const NAV_ITEMS = [
   { to: "/audit", label: "Audit", roles: ["admin"] },
 ];
 
+// Export CSV des transactions et génération de rapports : Agent Financier ou
+// Administrateur (CDC §4). L'API répond 403 à l'analyste.
+export const EXPORT_ROLES = ["admin", "agent"];
+
 // Un superutilisateur Django sans rôle métier est traité comme un admin,
 // comme le fait la permission IsAdmin côté backend.
 export function effectiveRole(user) {
