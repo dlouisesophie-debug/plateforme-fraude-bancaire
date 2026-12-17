@@ -5,7 +5,7 @@ categories et regions connues, cf. pipeline["categories_connues"]).
 - TRANSACTION_NORMALE : achat de 15 000 FCFA en journee a Dakar -> score ~ 0.
 - TRANSACTION_FRAUDE  : achat en ligne de 600 000 FCFA a 23h30, categorie
   "courses", client de Saint-Louis et commercant a Dakar -> le modele la
-  classe frauduleuse (probabilite ~ 1.0, seuil = 0.0652). Elle a ete trouvee
+  classe frauduleuse (probabilite ~ 1.0, seuil = 0.0774). Elle a ete trouvee
   en interrogeant le vrai pipeline, pas en forcant le score.
 
 Les villes, regions et coordonnees sont coherentes entre elles (populations
