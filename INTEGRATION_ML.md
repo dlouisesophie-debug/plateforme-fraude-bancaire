@@ -73,7 +73,7 @@ seulement si son fichier est présent).
 ```bash
 docker compose up --build -d          # applique aussi les migrations
 # inutile en temps normal : docker-entrypoint.sh active déjà le modèle au démarrage
-docker compose exec backend python manage.py activer_modele_ml fraudguard_pipeline.joblib --modele-version v2 --algorithm xgboost --precision 0.607492 --recall 0.869464 --f1 0.715244 --auc 0.994488
+docker compose exec backend python manage.py activer_modele_ml fraudguard_pipeline.joblib --modele-version v3 --algorithm xgboost --precision 0.629442 --recall 0.867133 --f1 0.729412 --auc 0.994391
 ```
 
 ## Mise en route en local (sans Docker)
@@ -101,7 +101,7 @@ supposent que les commandes sont lancées depuis `backend/`.
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
-python manage.py activer_modele_ml fraudguard_pipeline.joblib --modele-version v2 --algorithm xgboost --precision 0.607492 --recall 0.869464 --f1 0.715244 --auc 0.994488
+python manage.py activer_modele_ml fraudguard_pipeline.joblib --modele-version v3 --algorithm xgboost --precision 0.629442 --recall 0.867133 --f1 0.729412 --auc 0.994391
 python manage.py runserver
 ```
 
