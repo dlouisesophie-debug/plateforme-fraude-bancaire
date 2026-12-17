@@ -68,7 +68,7 @@ Documentation interactive complète : `/api/docs/` (Swagger).
 | GET | `/api/transactions/{id}/` | connecté | Détail |
 | PATCH | `/api/transactions/{id}/` | analyste, admin | `{status}` uniquement (requalification) |
 | DELETE | `/api/transactions/{id}/` | — | Refusé (405) : supprimer une transaction effacerait sa prédiction et son alerte |
-| GET | `/api/transactions/export/` | connecté | Export CSV (mêmes filtres que la liste) |
+| GET | `/api/transactions/export/` | agent, admin | Export CSV (mêmes filtres que la liste) |
 
 Filtres de la liste et de l'export : `status`, `channel`, `date_after`,
 `date_before` (AAAA-MM-JJ), `min_amount`, `max_amount`, `search` (ID,
@@ -111,7 +111,7 @@ leur nombre est donné par `amount_at_risk_excluded_count` et
 
 | Méthode | URL | Rôle | Description |
 |---|---|---|---|
-| POST | `/api/reports/` | connecté | `{title, type: "pdf"\|"csv", period_start?, period_end?}` → génère le fichier |
+| POST | `/api/reports/` | agent, admin | `{title, type: "pdf"\|"csv", period_start?, period_end?}` → génère le fichier |
 | GET | `/api/reports/` | connecté | Ses rapports (l'admin voit tous les rapports) |
 | GET | `/api/reports/{id}/download/` | connecté | Téléchargement |
 | DELETE | `/api/reports/{id}/` | admin | Supprime le rapport et son fichier |

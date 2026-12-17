@@ -132,7 +132,7 @@ class Command(BaseCommand):
             verdict = "OK" if valeurs["p95"] < seuil else "AU-DESSUS DU SEUIL"
             self.stdout.write(
                 f"{nom} : médiane {valeurs['médiane']:.0f} ms · p95 {valeurs['p95']:.0f} ms · "
-                f"max {valeurs['max']:.0f} ms (exigence < {seuil} ms) → {verdict}"
+                f"max {valeurs['max']:.0f} ms (exigence < {seuil} ms) : {verdict}"
             )
 
         self.stdout.write(f"Premier scoring (chargement du modèle compris) : {r['premier_scoring']:.0f} ms")
