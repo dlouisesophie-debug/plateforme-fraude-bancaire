@@ -1,7 +1,7 @@
 import { formatProbability } from "../utils/format";
 
 // Couleur du score = décision du modèle (fraude / non fraude), pas des seuils
-// fixes : le seuil de décision dépend du modèle actif (0,0652 pour le modèle
+// fixes : le seuil de décision dépend du modèle actif (0,0774 pour le modèle
 // carte), donc un score de 8 % est une fraude et doit apparaître en rouge.
 export function scoreTone(isFraud) {
   if (isFraud === true) return "bg-danger-soft text-danger";

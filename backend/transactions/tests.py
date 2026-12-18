@@ -197,6 +197,24 @@ class TransactionCorrectionsTests(APITestCase):
         r = self.client.get(URL, {"search": "auchan"}).json()
         self.assertEqual([t["transaction_id"] for t in r["results"]], ["T-OCT01"])
 
+    def test_export_csv_reserve_agent_et_admin(self):
+        """CDC §4 : l'export CSV est refusé à l'analyste (403) et sans connexion (401)."""
+        self.creer(0.01, transaction_id="T-CSV-PERM")
+        self.client.force_authenticate(user=None)
+        self.assertEqual(self.client.get(f"{URL}export/").status_code, 401)
+        self.client.force_authenticate(self.analyste)
+        self.assertEqual(self.client.get(f"{URL}export/").status_code, 403)
+        for utilisateur in (self.agent, self.admin):
+            self.client.force_authenticate(utilisateur)
+            reponse = self.client.get(f"{URL}export/")
+            self.assertEqual(reponse.status_code, 200, utilisateur.role)
+            self.assertIn("text/csv", reponse["Content-Type"])
+
+    def test_analyste_garde_la_lecture_de_la_liste(self):
+        self.creer(0.01, transaction_id="T-LECTURE")
+        self.client.force_authenticate(self.analyste)
+        self.assertEqual(self.client.get(URL).status_code, 200)
+
     def test_export_csv(self):
         self.creer(0.97, transaction_id="T-CSV-1")
         self.creer(0.01, transaction_id="T-CSV-2", channel="mobile_money")

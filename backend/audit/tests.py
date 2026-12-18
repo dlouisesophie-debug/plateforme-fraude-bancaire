@@ -38,11 +38,15 @@ class AuditMiddlewareTests(APITestCase):
         analyste = User.objects.create_user(username="an", password="x", role="analyst")
         self.client.force_authenticate(analyste)
         self.assertEqual(self.client.get(f"/api/transactions/{t.id}/").status_code, 200)
+        # L'export CSV est réservé à l'agent et à l'administrateur (CDC §4).
+        agent = User.objects.create_user(username="ag", password="x", role="agent")
+        self.client.force_authenticate(agent)
         self.assertEqual(self.client.get("/api/transactions/export/", {"status": "fraudulent"}).status_code, 200)
 
         fiche = AuditLog.objects.get(action=f"GET /api/transactions/{t.id}/")
         self.assertEqual(fiche.user, analyste)
         export = AuditLog.objects.get(action="GET /api/transactions/export/")
+        self.assertEqual(export.user, agent)
         self.assertEqual(export.details["query"], {"status": "fraudulent"})
 
     def test_consultation_reservee_admin_et_filtrable(self):

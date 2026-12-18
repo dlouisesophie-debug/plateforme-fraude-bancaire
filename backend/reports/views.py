@@ -5,7 +5,7 @@ from django.http import FileResponse, Http404
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 
-from authentication.permissions import IsAdmin
+from authentication.permissions import IsAdmin, IsAdminOrAgent
 from .generation import generer_fichier
 from .models import Report
 from .serializers import ReportSerializer
@@ -28,6 +28,8 @@ class ReportViewSet(
     - POST /api/reports/ {"title", "type": "pdf"|"csv", "period_start", "period_end"}
       génère réellement le fichier (cas d'utilisation « Exporter des rapports »).
     - GET /api/reports/{id}/download/ télécharge le fichier.
+    - Génération : Agent Financier ou Administrateur (CDC §4) ; l'analyste
+      n'exporte pas de rapports (403).
     - L'administrateur voit tous les rapports (« Consulter tous les
       rapports ») ; les autres utilisateurs voient les leurs.
     - Suppression réservée à l'administrateur. Un rapport n'est pas
@@ -47,6 +49,8 @@ class ReportViewSet(
     def get_permissions(self):
         if self.action == "destroy":
             return [IsAdmin()]
+        if self.action == "create":
+            return [IsAdminOrAgent()]
         return super().get_permissions()
 
     def perform_create(self, serializer):
