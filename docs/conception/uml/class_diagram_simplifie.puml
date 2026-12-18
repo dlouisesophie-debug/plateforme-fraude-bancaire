@@ -1,0 +1,65 @@
+@startuml
+!include charte.iuml
+' Diagramme de classes simplifié (attributs principaux), figure 3 du rapport. Créé le 18/12/2026.
+!pragma layout smetana
+
+class User <<AbstractUser>> {
+  username
+  role : admin | analyst | agent
+}
+class Transaction {
+  transaction_id {unique}
+  amount {> 0}
+  channel
+  {field} operation_type (Mobile Money)
+  timestamp
+  status
+  .. variables du modèle carte ..
+  catégorie, client, coordonnées
+}
+class Prediction {
+  fraud_probability [0..1]
+  prediction : bool
+  decision_threshold
+}
+class Alert {
+  status
+  severity
+  comment
+  resolved_at
+  --
+  confirm()
+  reject()
+}
+class MLModel {
+  version {unique}
+  famille : carte | mobile_money
+  algorithm
+  {field} métriques (précision, rappel, F1, AUC)
+  is_active {un seul actif par famille}
+  {field} artifact_path (.joblib)
+}
+class Report {
+  type : pdf | csv
+  période
+  file_path
+}
+class AuditLog {
+  action
+  ip_address
+  details : json
+}
+
+User "0..1" -- "0..*" Transaction : saisit >
+User "0..1" -- "0..*" Report : génère >
+User "0..1" -- "0..*" AuditLog : est tracé dans >
+User "0..1" -- "0..*" Alert : traite >
+Transaction "1" -- "0..1" Prediction : est notée par >
+MLModel "1" -- "0..*" Prediction : produit >
+Prediction "1" -- "0..1" Alert : déclenche si score ≥ seuil >
+
+note right of Alert
+  Alerte ouverte :
+  paiement suspendu
+end note
+@enduml
