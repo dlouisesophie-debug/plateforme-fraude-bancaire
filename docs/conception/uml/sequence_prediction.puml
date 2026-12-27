@@ -1,16 +1,21 @@
 @startuml
 !include charte.iuml
 ' Mis à jour le 19/11/2026 : saisie par l'agent, scoring par le modèle de la famille, décision de l'analyste.
+' Mis en forme le 18/12/2026 (charte du rapport) : étapes numérotées, sans rangée d'acteurs en bas ; contenu inchangé.
+hide footbox
+autonumber "<b>[0]"
+
 actor "Agent" as Agent
-participant "React" as React
+participant "Interface React" as React
 participant "API Django REST" as API
 participant "Service de scoring" as Scoring
 participant "Modèle ML\n(carte ou mobile money)" as ML
-database PostgreSQL
+database "PostgreSQL" as PostgreSQL
 actor "Analyste" as Analyste
 
 Agent -> React : saisit la transaction
 React -> API : POST /api/transactions/
+activate API
 API -> PostgreSQL : enregistre la transaction (en attente)
 API -> Scoring : score_transaction(transaction)
 Scoring -> PostgreSQL : modèle actif de la famille
@@ -22,6 +27,7 @@ else non fraude
   Scoring -> PostgreSQL : prédiction, statut « légitime »
 end
 API --> React : 201 Created (score, statut, alerte)
+deactivate API
 React --> Agent : « Paiement suspendu » ou « Paiement accepté »
 
 == Décision de l'analyste ==
@@ -30,8 +36,10 @@ React -> API : GET /api/alerts/
 API --> React : alertes (paiement suspendu depuis…)
 Analyste -> React : commente et confirme la fraude
 React -> API : POST /api/alerts/{id}/confirm/
+activate API
 API -> PostgreSQL : alerte confirmée,\ntransaction « frauduleuse »
 API --> React : alerte à jour
+deactivate API
 React --> Analyste : « Paiement refusé · vérifié en … »
 note over API, PostgreSQL : chaque écriture (POST, PUT, PATCH, DELETE) et chaque lecture sensible\n(fiche transaction, export CSV, rapport) est inscrite au journal d'audit
 @enduml

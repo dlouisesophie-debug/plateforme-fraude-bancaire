@@ -1,27 +1,105 @@
-' Style commun des diagrammes XelWóor, aux couleurs de la charte du mémoire
-' (brun #4A2E1B, brun clair #995932, sable #C19A6B, fonds beige).
-' Inclus par chaque .puml avec : !include charte.iuml
-skinparam defaultFontName Arial
+' Style commun des diagrammes XelWóor, inclus par chaque .puml avec : !include charte.iuml
+' Charte du rapport (18/12/2026), qui remplace l'ancienne charte brune.
+' Bleu nuit de l'application, fonds clairs : lisible à l'écran comme imprimé en noir et blanc.
+skinparam dpi 220
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1E2A3E
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
-skinparam ArrowColor #4A2E1B
-skinparam classBackgroundColor #FFFFFF
-skinparam classBorderColor #995932
-skinparam classHeaderBackgroundColor #F3E9DD
-skinparam packageBorderColor #4A2E1B
-skinparam componentBorderColor #995932
-skinparam componentBackgroundColor #FFFFFF
-skinparam nodeBorderColor #4A2E1B
-skinparam nodeBackgroundColor #FAF5EF
-skinparam usecaseBorderColor #995932
-skinparam usecaseBackgroundColor #FFFFFF
-skinparam actorBorderColor #4A2E1B
-skinparam activityBorderColor #995932
-skinparam activityBackgroundColor #FFFFFF
-skinparam activityDiamondBorderColor #C19A6B
-skinparam sequenceParticipantBorderColor #995932
-skinparam sequenceParticipantBackgroundColor #FFFFFF
-skinparam sequenceLifeLineBorderColor #C19A6B
-skinparam noteBackgroundColor #FAF5EF
-skinparam noteBorderColor #C19A6B
-skinparam databaseBorderColor #4A2E1B
+skinparam roundCorner 12
+skinparam padding 3
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam ArrowColor #3B4A63
+skinparam ArrowThickness 1.1
+skinparam ArrowFontSize 12
+skinparam ArrowFontColor #3B4A63
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4A6D
+  BorderThickness 1.2
+  HeaderBackgroundColor #E3EAF3
+  FontStyle bold
+  AttributeFontSize 12
+  StereotypeFontColor #5A6B85
+}
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+skinparam usecase {
+  BackgroundColor #F3F6FA
+  BorderColor #2F4A6D
+  BorderThickness 1.2
+}
+skinparam actor {
+  BorderColor #1E2A3E
+  BackgroundColor #FFFFFF
+  FontStyle bold
+}
+skinparam rectangle {
+  BorderColor #8A9AB3
+  BorderThickness 1.2
+  FontStyle bold
+  FontSize 14
+}
+
+skinparam sequence {
+  ParticipantBackgroundColor #E3EAF3
+  ParticipantBorderColor #2F4A6D
+  ParticipantFontStyle bold
+  DatabaseFontStyle bold
+  ActorBorderColor #1E2A3E
+  ActorBackgroundColor #FFFFFF
+  ActorFontStyle bold
+  LifeLineBorderColor #9AA8BD
+  LifeLineBackgroundColor #E3EAF3
+  DividerBackgroundColor #F3F6FA
+  DividerBorderColor #8A9AB3
+  GroupBorderColor #8A9AB3
+  GroupBackgroundColor #F3F6FA
+  BoxBorderColor #8A9AB3
+}
+skinparam database {
+  BackgroundColor #E3EAF3
+  BorderColor #2F4A6D
+}
+
+skinparam activity {
+  BackgroundColor #F3F6FA
+  BorderColor #2F4A6D
+  BorderThickness 1.2
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #2F4A6D
+  StartColor #1E2A3E
+  EndColor #1E2A3E
+}
+
+skinparam note {
+  BackgroundColor #FFF8E5
+  BorderColor #C9A54B
+  FontSize 12
+}
+
+skinparam databaseFontStyle bold
+
+skinparam component {
+  BackgroundColor #F3F6FA
+  BorderColor #2F4A6D
+  BorderThickness 1.2
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #8A9AB3
+  FontStyle bold
+}
+skinparam package {
+  BorderColor #8A9AB3
+  FontStyle bold
+}
+skinparam cloud {
+  BorderColor #8A9AB3
+  FontStyle bold
+}

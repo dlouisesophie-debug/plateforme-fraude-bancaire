@@ -1,6 +1,7 @@
 @startuml
 !include charte.iuml
 ' Mis à jour le 19/11/2026 : service de scoring et deux modèles.
+' Mis à jour le 18/12/2026 : modèle carte v3.
 !pragma layout smetana
 package "Client" {
   [Application React] as React
@@ -12,7 +13,7 @@ package "Serveur" {
 }
 
 package "IA" {
-  [Modèle carte\n(XGBoost v2)] as MC
+  [Modèle carte\n(XGBoost v3)] as MC
   [Modèle mobile money\n(XGBoost mm-v1)] as MM
 }
 

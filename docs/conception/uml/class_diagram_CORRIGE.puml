@@ -2,6 +2,7 @@
 !include charte.iuml
 ' Mis à jour le 19/11/2026 d'après les modèles Django : famille du modèle ML, canal et type d'opération.
 ' Complété le 23/11/2026 : données du client et seuil de décision enregistré avec la prédiction.
+' Mis à jour le 18/12/2026 : le genre n'est plus utilisé par le modèle depuis la v2 (v3 incluse).
 !pragma layout smetana
 
 class User {
@@ -29,7 +30,7 @@ class Transaction {
   status : pending | legitimate | fraudulent | under_review
   created_at : datetime
   .. données du client (variables du modèle carte) ..
-  customer_gender : F | M (plus utilisé par le modèle v2)
+  customer_gender : F | M (non utilisé par le modèle depuis la v2)
   customer_birth_date : date
   customer_city : string
   customer_region : string
