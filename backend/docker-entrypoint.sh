@@ -11,7 +11,7 @@
 #
 # Variables optionnelles :
 #   ML_MODEL_FILE    (défaut fraudguard_pipeline.joblib)
-#   ML_MODEL_VERSION (défaut v2 : 2e version du modèle carte, entraînée sans la variable genre)
+#   ML_MODEL_VERSION (défaut v3 : 3e version du modèle carte, réentraînée avec 14 régions, sans la variable genre)
 #   ML_MM_MODEL_FILE    (défaut fraudguard_mobile_money_pipeline.joblib, activé s'il existe)
 #   ML_MM_MODEL_VERSION (défaut mm-v1)
 #   SEED_DEMO        (défaut true ; false pour ne pas créer de données de démo)
@@ -20,7 +20,7 @@ set -e
 
 export DJANGO_SETTINGS_MODULE="${DJANGO_SETTINGS_MODULE:-fraudguard.settings}"
 ML_MODEL_FILE="${ML_MODEL_FILE:-fraudguard_pipeline.joblib}"
-ML_MODEL_VERSION="${ML_MODEL_VERSION:-v2}"
+ML_MODEL_VERSION="${ML_MODEL_VERSION:-v3}"
 ML_MM_MODEL_FILE="${ML_MM_MODEL_FILE:-fraudguard_mobile_money_pipeline.joblib}"
 ML_MM_MODEL_VERSION="${ML_MM_MODEL_VERSION:-mm-v1}"
 
@@ -47,7 +47,7 @@ echo "[entrypoint] Activation du modèle ML ($ML_MODEL_FILE, $ML_MODEL_VERSION).
 # Métriques mesurées sur le jeu de TEST (ml/reports/metriques.json).
 python manage.py activer_modele_ml "$ML_MODEL_FILE" \
     --modele-version "$ML_MODEL_VERSION" --algorithm xgboost \
-    --precision 0.607492 --recall 0.869464 --f1 0.715244 --auc 0.994488
+    --precision 0.629442 --recall 0.867133 --f1 0.729412 --auc 0.994391
 
 # Modèle mobile money (famille lue dans le fichier) : activé seulement s'il est
 # livré dans ml/models. Sans lui, le mobile money reste scoré par le modèle carte.

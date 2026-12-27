@@ -12,6 +12,7 @@ import {
   transactions,
 } from "./mockData";
 import { ROLE_CHOICES, labelFor } from "../constants/choices";
+import { EXPORT_ROLES, canAccess } from "../constants/roles";
 
 const PAGE_SIZE = 20;
 const LATENCY_MS = 300;
@@ -303,6 +304,7 @@ function handle(config) {
   }
 
   if (method === "get" && path === "/transactions/export/") {
+    if (!canAccess(currentUser(config), EXPORT_ROLES)) return forbidden(config);
     return respondFile(config, transactionsCsv(filteredTransactions(params)), "text/csv", "transactions.csv");
   }
 
@@ -409,6 +411,7 @@ function handle(config) {
   }
 
   if (method === "post" && path === "/reports/") {
+    if (!canAccess(currentUser(config), EXPORT_ROLES)) return forbidden(config);
     if (!body.title) return respond(config, 400, { title: ["Ce champ est obligatoire."] });
     const id = Math.max(0, ...reports.map((r) => r.id)) + 1;
     const report = {

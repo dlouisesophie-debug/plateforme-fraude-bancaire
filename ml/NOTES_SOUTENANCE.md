@@ -79,7 +79,7 @@ Ne pas prétendre que le modèle « tient compte du canal » : ce serait faux.
 ## 5 bis. « 36 % est une fraude pour la carte, mais 37 % ne l'est pas en Mobile Money : pourquoi ? »
 
 Chaque modèle a **son propre seuil**, choisi sur la validation pour son objectif de rappel :
-0,0652 pour le modèle carte (85 % de rappel visé), 0,9307 pour le modèle Mobile Money (50 % visé).
+0,0774 pour le modèle carte (85 % de rappel visé), 0,9307 pour le modèle Mobile Money (50 % visé).
 Les scores servent à classer les transactions ; ce ne sont pas des probabilités calibrées, et ils ne se
 comparent pas d'un modèle à l'autre. Depuis le 23/11/2026, le seuil est enregistré avec chaque
 prédiction et affiché à côté du score (fiche transaction et page Alertes).
@@ -88,13 +88,13 @@ prédiction et affiché à côté du score (fiche transaction et page Alertes).
 
 Trois modèles ont été comparés (régression logistique, Random Forest, XGBoost), tous avec SMOTE
 dans le pipeline, **sur le jeu de validation** ; le choix se fait sur la PR-AUC en validation :
-**0,869** pour XGBoost, 0,631 pour Random Forest, 0,120 pour la régression logistique
+**0,872** pour XGBoost, 0,658 pour Random Forest, 0,120 pour la régression logistique
 (`ml/reports/comparaison_modeles.csv`, graphique `ml/reports/choix_modele_pr_auc_validation.png`).
 
 Deux réserves à dire avant qu'on les relève : seul XGBoost a été optimisé (les deux autres sont des
 références), et la comparaison a été faite **avec** la variable genre. Le modèle livré a été réentraîné
-**sans** : d'où 63,3 % de précision au test dans le tableau de comparaison, contre 60,7 % pour le modèle
-livré (rappel 86,9 %, seuil 0,0652).
+**sans** : d'où 68,8 % de précision au test dans le tableau de comparaison, contre 62,9 % pour le modèle
+livré (rappel 86,7 %, seuil 0,0774).
 
 ## 7. Modèle Mobile Money (PaySim) — réponses préparées
 

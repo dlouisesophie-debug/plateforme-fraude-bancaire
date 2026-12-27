@@ -21,10 +21,14 @@ NOTES_SOUTENANCE.md   Réponses préparées aux questions du jury
 Le jeu `fraudTest_senegal.csv` (555 719 transactions, 2 145 fraudes, soit 0,39 %) est **synthétique**,
 pas issu d'une vraie banque : les commerçants sont tous préfixés `fraud_`, les adresses et coordonnées GPS
 sont américaines (latitudes 20 à 66, longitudes −166 à −68), et les transactions s'étalent du 21 juin au
-31 décembre 2020. Les libellés (catégories, régions, prénoms, montants en FCFA) ont été adaptés au Sénégal.
-Sa taille correspond au fichier `fraudTest.csv` du jeu Kaggle « Credit Card Transactions Fraud Detection
-Dataset » (données simulées avec le générateur Sparkov) : **vérifier et citer précisément cette source
-(auteur, URL, licence) avant de la mentionner**. Les performances ci-dessous prouvent que la chaîne ML
+31 décembre 2020. Les libellés (catégories, régions, villes, prénoms, noms, montants en FCFA) ont été adaptés au Sénégal.
+Le fichier est dérivé de `fraudTest.csv` du jeu Kaggle « Credit Card Transactions Fraud Detection Dataset »
+(Kartik Shenoy ; données simulées avec le générateur Sparkov ; 555 719 lignes et 2 145 fraudes, identiques
+ligne à ligne, ce qui a été vérifié). Montants : conversion au taux fixe de **560 FCFA pour 1 $**. Régions :
+**14 régions** (Kaffrine et Kédougou ont été rétablies comme régions le 16/12/2026 ; avant, elles figuraient
+comme villes de Kaolack et de Tambacounda). Les villes et les régions ont été attribuées **indépendamment**
+des coordonnées GPS, qui sont restées américaines : elles n'ont pas de valeur géographique réelle. **Licence à
+vérifier avant de la citer**. Les performances ci-dessous prouvent que la chaîne ML
 fonctionne ; elles ne prouvent pas la performance sur de vraies transactions sénégalaises.
 
 ## Méthode
@@ -39,29 +43,29 @@ fonctionne ; elles ne prouvent pas la performance sur de vraies transactions sé
 4. **3 modèles comparés sur la validation** (régression logistique, Random Forest, XGBoost) ; retenu :
    XGBoost (meilleure PR-AUC en validation).
 5. **Seuil de décision choisi sur la validation** (plus haut seuil gardant un rappel ≥ 85,0 %),
-   jamais sur le test. Seuil retenu : **0,0652**.
+   jamais sur le test. Seuil retenu : **0,0774**.
 6. **Métriques finales sur le test**, utilisées une seule fois. Intervalles de confiance à 95 % par bootstrap.
 
 ## Résultats (jeu de test, 111 144 transactions dont 429 fraudes)
 
 | Métrique | Valeur | IC 95 % |
 |---|---|---|
-| Rappel (recall) | **86,9 %** | 83,8 % – 89,9 % |
-| Précision | **60,7 %** | 57,0 % – 64,7 % |
-| F1 | 0,715 | |
-| AUC-ROC | 0,9945 | |
-| PR-AUC | 0,8777 | |
+| Rappel (recall) | **86,7 %** | 83,4 % – 89,9 % |
+| Précision | **62,9 %** | 58,8 % – 66,7 % |
+| F1 | 0,729 | |
+| AUC-ROC | 0,9944 | |
+| PR-AUC | 0,8727 | |
 
 Matrice de confusion (voir `reports/matrice_confusion_test.png`) :
-373 fraudes détectées, 56 manquées, 241 fausses alertes sur 110 715 transactions légitimes.
+372 fraudes détectées, 57 manquées, 219 fausses alertes sur 110 715 transactions légitimes.
 
 ### Comparaison des modèles (sélection sur la validation ; test donné à titre indicatif)
 
 | Modèle | PR-AUC validation | AUC validation | Rappel test | Précision test | F1 test | AUC test |
 |---|---|---|---|---|---|---|
-| Regression logistique | 0,120 | 0,9026 | 85,8 % | 1,1 % | 0,021 | 0,9096 |
-| Random Forest | 0,631 | 0,9784 | 85,8 % | 16,6 % | 0,279 | 0,9864 |
-| XGBoost | 0,869 | 0,9931 | 87,6 % | 63,3 % | 0,735 | 0,9946 |
+| Regression logistique | 0,120 | 0,9024 | 86,0 % | 1,1 % | 0,022 | 0,9103 |
+| Random Forest | 0,658 | 0,9803 | 86,0 % | 19,8 % | 0,322 | 0,9870 |
+| XGBoost | 0,872 | 0,9935 | 87,2 % | 68,8 % | 0,769 | 0,9948 |
 
 ## La variable « genre » (RGPD / équité)
 
@@ -70,10 +74,10 @@ Part du gain total de XGBoost attribuée à `genre` dans la version « avec » :
 
 | Configuration | Seuil | Rappel test (IC 95 %) | Précision test (IC 95 %) | F1 | AUC-ROC | PR-AUC |
 |---|---|---|---|---|---|---|
-| Avec genre | 0,0583 | 87,6 % (84,7 % – 90,6 %) | 63,3 % (59,3 % – 67,2 %) | 0,735 | 0,9946 | 0,8911 |
-| Sans genre | 0,0652 | 86,9 % (83,8 % – 89,9 %) | 60,7 % (57,0 % – 64,7 %) | 0,715 | 0,9945 | 0,8777 |
+| Avec genre | 0,0825 | 87,2 % (83,9 % – 90,3 %) | 68,8 % (64,9 % – 72,8 %) | 0,769 | 0,9948 | 0,8939 |
+| Sans genre | 0,0774 | 86,7 % (83,4 % – 89,9 %) | 62,9 % (58,8 % – 66,7 %) | 0,729 | 0,9944 | 0,8727 |
 
-**Décision : le modèle livré n'utilise PAS la variable `genre`.** Les intervalles de confiance du rappel et de la précision se chevauchent et l'écart d'AUC-ROC est de 0,0001 : la différence n'est pas statistiquement établie. On évite ainsi d'utiliser le sexe du client pour décider d'une alerte (RGPD, équité).
+**Décision : le modèle livré n'utilise PAS la variable `genre`.** Les intervalles de confiance du rappel et de la précision se chevauchent et l'écart d'AUC-ROC est de 0,0004 : la différence n'est pas statistiquement établie. On évite ainsi d'utiliser le sexe du client pour décider d'une alerte (RGPD, équité).
 
 `--genre sans` est la valeur par défaut de `training.py` : un nouvel entraînement exporte le modèle sans la variable `genre`, sauf si l'on demande explicitement `--genre avec`. La comparaison avec / sans reste calculée et écrite dans `reports/comparaison_genre.json`.
 
@@ -114,7 +118,7 @@ validation et test intacts. Le point initial (rappel ≥ 85 %, seuil 0,5133) est
 | Test, seuil 0,9307 | Valeur | IC 95 % |
 |---|---|---|
 | Rappel | 47,1 % | 44,7 – 49,6 % |
-| Précision | 12,5 % | 11,7 – 13,3 % |
+| Précision | 12,4 % | 11,7 – 13,3 % |
 | F1 | 0,197 | |
 | AUC-ROC (Transfert + Retrait) | 0,882 | |
 | AUC-ROC (toutes opérations) | 0,949 | |
@@ -157,7 +161,7 @@ Ces opérations gonflent donc artificiellement la part de transactions « bien c
 | | Toutes opérations | Transfert + Retrait seuls |
 |---|---|---|
 | Rappel | 47,1 % | 47,1 % (identique) |
-| Précision | 12,5 % | 12,5 % (identique) |
+| Précision | 12,4 % | 12,4 % (identique) |
 | Légitimes signalées à tort | 0,43 % | **0,99 %** |
 | AUC-ROC | 0,949 | **0,882** |
 

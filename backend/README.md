@@ -24,8 +24,8 @@ source venv/bin/activate          # Windows : venv\Scripts\activate
 pip install -r requirements.txt
 cp ../.env.example ../.env        # si pas déjà fait à la racine
 python manage.py migrate
-python manage.py activer_modele_ml fraudguard_pipeline.joblib --modele-version v2 \
-    --algorithm xgboost --precision 0.607492 --recall 0.869464 --f1 0.715244 --auc 0.994488
+python manage.py activer_modele_ml fraudguard_pipeline.joblib --modele-version v3 \
+    --algorithm xgboost --precision 0.629442 --recall 0.867133 --f1 0.729412 --auc 0.994391
 python manage.py seed_demo --simuler-decisions   # comptes + 40 transactions scorées
 python manage.py runserver
 ```
@@ -68,7 +68,7 @@ Documentation interactive complète : `/api/docs/` (Swagger).
 | GET | `/api/transactions/{id}/` | connecté | Détail |
 | PATCH | `/api/transactions/{id}/` | analyste, admin | `{status}` uniquement (requalification) |
 | DELETE | `/api/transactions/{id}/` | — | Refusé (405) : supprimer une transaction effacerait sa prédiction et son alerte |
-| GET | `/api/transactions/export/` | connecté | Export CSV (mêmes filtres que la liste) |
+| GET | `/api/transactions/export/` | agent, admin | Export CSV (mêmes filtres que la liste) |
 
 Filtres de la liste et de l'export : `status`, `channel`, `date_after`,
 `date_before` (AAAA-MM-JJ), `min_amount`, `max_amount`, `search` (ID,
@@ -111,7 +111,7 @@ leur nombre est donné par `amount_at_risk_excluded_count` et
 
 | Méthode | URL | Rôle | Description |
 |---|---|---|---|
-| POST | `/api/reports/` | connecté | `{title, type: "pdf"\|"csv", period_start?, period_end?}` → génère le fichier |
+| POST | `/api/reports/` | agent, admin | `{title, type: "pdf"\|"csv", period_start?, period_end?}` → génère le fichier |
 | GET | `/api/reports/` | connecté | Ses rapports (l'admin voit tous les rapports) |
 | GET | `/api/reports/{id}/download/` | connecté | Téléchargement |
 | DELETE | `/api/reports/{id}/` | admin | Supprime le rapport et son fichier |

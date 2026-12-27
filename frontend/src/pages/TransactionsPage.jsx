@@ -8,7 +8,7 @@ import Pagination from "../components/Pagination";
 import DateRangeFilter from "../components/DateRangeFilter";
 import Notice from "../components/Notice";
 import { useAuth } from "../hooks/useAuth";
-import { NAV_ITEMS, canAccess } from "../constants/roles";
+import { EXPORT_ROLES, NAV_ITEMS, canAccess } from "../constants/roles";
 import { CHANNEL_CHOICES, TRANSACTION_STATUS_CHOICES, labelFor } from "../constants/choices";
 import { INPUT_CLASS, PRIMARY_BUTTON, SECONDARY_BUTTON, SELECT_CLASS } from "../constants/ui";
 import { formatDateTime, formatTransactionAmount } from "../utils/format";
@@ -32,6 +32,7 @@ export default function TransactionsPage() {
   const [error, setError] = useState(null);
 
   const canCreate = canAccess(user, NAV_ITEMS.find((i) => i.to === "/transactions/new").roles);
+  const canExport = canAccess(user, EXPORT_ROLES);
 
   // Mêmes filtres pour la liste et pour l'export CSV.
   const filters = {
@@ -105,9 +106,11 @@ export default function TransactionsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl font-semibold text-ink-primary">Transactions</h1>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={handleExport} disabled={exporting} className={SECONDARY_BUTTON}>
-            {exporting ? "Export en cours..." : "Exporter CSV"}
-          </button>
+          {canExport && (
+            <button type="button" onClick={handleExport} disabled={exporting} className={SECONDARY_BUTTON}>
+              {exporting ? "Export en cours..." : "Exporter CSV"}
+            </button>
+          )}
           {canCreate && (
             <Link to="/transactions/new" className={PRIMARY_BUTTON}>
               Nouvelle transaction

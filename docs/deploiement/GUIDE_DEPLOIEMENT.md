@@ -43,7 +43,7 @@ Flux :
 5. Render interroge `/api/health/` (application + base) pour décider si le service est prêt.
 
 Démarrage du conteneur backend (`backend/docker-entrypoint.sh`) : attente de la base →
-`migrate` → `activer_modele_ml fraudguard_pipeline.joblib --modele-version v2` →
+`migrate` → `activer_modele_ml fraudguard_pipeline.joblib --modele-version v3` →
 `seed_demo` (une seule fois) → Gunicorn.
 
 ## 2. Mettre le travail dans le dépôt (avec TON compte GitHub)
@@ -105,7 +105,7 @@ Le jour choisi (au plus 30 jours avant la soutenance) :
    doit proposer `fraudguard-db`, `xelwoor-api` et `xelwoor-web`. Saisir `DEMO_PASSWORD`.
    - Si les services n'avaient pas été créés par un Blueprint : **New → PostgreSQL** puis
      **New → Web Service** (deux fois), avec les réglages de `render.yaml`.
-3. Vérifier les journaux de `xelwoor-api` (migrations, `Modele ML cree et active : xgboost v2`,
+3. Vérifier les journaux de `xelwoor-api` (migrations, `Modele ML cree et active : xgboost v3`,
    `40 transactions de démo créées`), les adresses (étape 5 ci-dessus si Render a ajouté un
    suffixe), puis faire la recette ci-dessous.
 4. Supprimer `fraudguard-api` et `fraudguard-web` (**Settings**) : retirer un service de

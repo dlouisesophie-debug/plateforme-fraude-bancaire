@@ -32,6 +32,20 @@ class ReportTests(APITestCase):
         self.assertEqual(reponse.status_code, 201, reponse.content)
         return reponse.json()
 
+    def test_creation_reservee_agent_et_admin(self):
+        """CDC §4 : l'analyste ne génère pas de rapport (403), sans connexion 401."""
+        analyste = User.objects.create_user(username="an", password="x", role="analyst")
+        donnees = {"title": "Rapport octobre", "type": "csv"}
+        self.client.force_authenticate(user=None)
+        self.assertEqual(self.client.post(URL, donnees, format="json").status_code, 401)
+        self.client.force_authenticate(analyste)
+        self.assertEqual(self.client.post(URL, donnees, format="json").status_code, 403)
+        self.assertEqual(Report.objects.count(), 0)
+        for utilisateur in (self.agent, self.admin):
+            self.client.force_authenticate(utilisateur)
+            reponse = self.client.post(URL, donnees, format="json")
+            self.assertEqual(reponse.status_code, 201, utilisateur.role)
+
     def test_rapport_csv_genere_et_telechargeable(self):
         data = self.creer("csv", period_start="2026-10-01", period_end="2026-10-10")
         self.assertTrue(data["file_path"].endswith(".csv"))
